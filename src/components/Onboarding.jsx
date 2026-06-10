@@ -162,15 +162,28 @@ export default function Onboarding({ onComplete }) {
 
   return (
     <div className="onboarding">
+      <div className="onboarding-bg" aria-hidden="true" />
       <div className="onboarding-header">
         <div className="compass-logo">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <circle cx="14" cy="14" r="12" stroke="var(--highlight)" strokeWidth="2"/>
-            <circle cx="14" cy="14" r="3" fill="var(--highlight)"/>
-            <path d="M14 2v4M14 22v4M2 14h4M22 14h4" stroke="var(--highlight)" strokeWidth="2" strokeLinecap="round"/>
-            <path d="M14 14L9 9" stroke="var(--text-primary)" strokeWidth="1.5" strokeLinecap="round"/>
-            <path d="M14 14L19 11" stroke="var(--highlight)" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
+          <div className="compass-logo-icon">
+            <div className="compass-logo-ring-outer" />
+            <div className="compass-logo-orbit">
+              <div className="compass-logo-orbit-dot" />
+            </div>
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="10" stroke="url(#obGrad)" strokeWidth="1.5" />
+              <circle cx="14" cy="14" r="2.5" fill="url(#obGrad)" />
+              <path d="M14 5L16 13H12L14 5Z" fill="url(#obGrad)" />
+              <path d="M14 23L12 15H16L14 23Z" fill="rgba(255,255,255,0.2)" />
+              <path d="M14 3v2M14 23v2M3 14h2M23 14h2" stroke="url(#obGrad)" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
+              <defs>
+                <linearGradient id="obGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#00D4FF" />
+                  <stop offset="1" stopColor="#7C3AED" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
           <span>Compass</span>
         </div>
       </div>

@@ -1,17 +1,25 @@
+/* ===== CHECKIN — COSMIC REDESIGN ===== */
+
 .checkin {
-  margin-top: 48px;
-  animation: fadeInUp 0.5s ease;
+  margin-top: 56px;
+  animation: fadeInUp 0.6s ease;
 }
 
 .checkin-divider {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 28px;
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  margin-bottom: 32px;
+  color: var(--neon-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+[data-theme="light"] .checkin-divider {
+  color: var(--neon-indigo);
 }
 
 .checkin-divider::before,
@@ -19,20 +27,32 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--border);
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.25));
+}
+
+.checkin-divider::after {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.25), transparent);
+}
+
+[data-theme="light"] .checkin-divider::before {
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.2));
+}
+
+[data-theme="light"] .checkin-divider::after {
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.2), transparent);
 }
 
 .checkin-messages {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 20px;
+  gap: 16px;
+  margin-bottom: 22px;
 }
 
 .checkin-message {
   display: flex;
   gap: 12px;
-  animation: slideInChat 0.35s ease both;
+  animation: slideInChat 0.38s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .checkin-message--user {
@@ -40,10 +60,10 @@
 }
 
 .checkin-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-blue), var(--highlight));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-violet));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,46 +71,56 @@
   color: white;
   flex-shrink: 0;
   margin-top: 2px;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.22);
+  font-weight: 700;
 }
 
 .checkin-bubble {
-  max-width: 480px;
-  padding: 12px 16px;
+  max-width: 500px;
+  padding: 13px 18px;
   border-radius: var(--radius);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .checkin-message--compass .checkin-bubble {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(16, 24, 45, 0.88), rgba(8, 13, 24, 0.72));
+  border: 1px solid rgba(0, 212, 255, 0.09);
   color: var(--text-primary);
   border-bottom-left-radius: 4px;
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="light"] .checkin-message--compass .checkin-bubble {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(79, 70, 229, 0.1);
 }
 
 .checkin-message--user .checkin-bubble {
-  background: linear-gradient(135deg, var(--accent-blue), #1a4d8f);
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-violet));
   color: white;
   border-bottom-right-radius: 4px;
+  box-shadow: 0 3px 16px rgba(0, 212, 255, 0.2);
 }
 
 .typing-dots {
   display: flex;
   gap: 5px;
   align-items: center;
-  padding: 14px 16px !important;
+  padding: 14px 18px !important;
 }
 
 .typing-dots span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--text-muted);
-  animation: pulse 1.2s infinite;
+  background: var(--neon-blue);
+  animation: pulse 1.4s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--neon-blue);
 }
 
-.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+.typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.36s; }
 
 .checkin-input-area {
   display: flex;
@@ -101,16 +131,27 @@
 .checkin-input-row {
   display: flex;
   gap: 10px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
+  background: linear-gradient(135deg, rgba(16, 24, 45, 0.85), rgba(8, 13, 24, 0.75));
+  border: 1.5px solid rgba(0, 212, 255, 0.1);
   border-radius: var(--radius);
-  padding: 6px 6px 6px 16px;
-  transition: border-color var(--transition);
+  padding: 8px 8px 8px 18px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="light"] .checkin-input-row {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(79, 70, 229, 0.1);
 }
 
 .checkin-input-row:focus-within {
-  border-color: var(--highlight);
-  box-shadow: 0 0 0 3px var(--highlight-glow);
+  border-color: rgba(0, 212, 255, 0.38);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.07), 0 0 18px rgba(0, 212, 255, 0.05);
+}
+
+[data-theme="light"] .checkin-input-row:focus-within {
+  border-color: rgba(79, 70, 229, 0.38);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.07);
 }
 
 .checkin-input {
@@ -127,33 +168,39 @@
 }
 
 .checkin-send {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
-  background: var(--highlight);
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-violet));
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0, 212, 255, 0.25);
+  transition: all var(--transition);
 }
 
 .checkin-send:hover:not(:disabled) {
-  background: #c73851;
+  transform: scale(1.08) translateX(1px);
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.42);
 }
 
 .checkin-send:disabled {
-  background: var(--surface-3);
+  background: rgba(255,255,255,0.05);
   color: var(--text-muted);
+  box-shadow: none;
 }
 
 .checkin-skip {
   background: transparent;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12px;
   text-align: left;
   padding: 4px 0;
   transition: color var(--transition);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
 }
 
 .checkin-skip:hover {

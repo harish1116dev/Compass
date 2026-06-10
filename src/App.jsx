@@ -57,9 +57,12 @@ export default function App() {
         height: '100vh', background: 'var(--bg)',
       }}>
         <div style={{
-          width: 28, height: 28, border: '2px solid var(--border)',
-          borderTopColor: 'var(--highlight)', borderRadius: '50%',
-          animation: 'spin 0.8s linear infinite',
+          width: 30, height: 30,
+          border: '2px solid rgba(0, 212, 255, 0.12)',
+          borderTopColor: '#00D4FF',
+          borderRightColor: '#7C3AED',
+          borderRadius: '50%',
+          animation: 'spin 0.7s linear infinite',
         }} />
       </div>
     );
