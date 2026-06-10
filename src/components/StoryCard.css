@@ -1,0 +1,233 @@
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease both;
+  transition: border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+  cursor: pointer;
+}
+
+.story-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow);
+}
+
+.story-card--read {
+  opacity: 0.65;
+}
+
+.story-card--read:hover {
+  opacity: 1;
+}
+
+.story-card--expanded {
+  border-color: var(--highlight);
+  box-shadow: 0 0 0 1px rgba(233, 69, 96, 0.2), var(--shadow-lg);
+  opacity: 1;
+}
+
+.story-card-header {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 20px 22px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.story-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.story-source {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.story-headline {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.story-summary {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.story-relevance {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-left: 2px solid var(--highlight);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 8px 12px;
+  font-style: italic;
+}
+
+.relevance-icon {
+  color: var(--highlight);
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+.story-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.story-expand-hint {
+  font-size: 13px;
+  color: var(--highlight);
+  font-weight: 500;
+}
+
+.story-read-badge {
+  font-size: 11px;
+  color: var(--success-green);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  background: rgba(46, 204, 113, 0.08);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+/* Deep Dive */
+.story-deep-dive {
+  border-top: 1px solid var(--border);
+  animation: fadeIn 0.3s ease;
+}
+
+.deep-dive-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.deep-dive-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--highlight);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.deep-dive-error {
+  padding: 20px 22px;
+  color: var(--highlight);
+  font-size: 14px;
+  background: rgba(233, 69, 96, 0.06);
+}
+
+.deep-dive-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.deep-dive-section {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.deep-dive-section:last-child {
+  border-bottom: none;
+}
+
+.deep-dive-section--highlight {
+  background: rgba(233, 69, 96, 0.04);
+  border-top: 1px solid rgba(233, 69, 96, 0.15);
+}
+
+.deep-dive-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.deep-dive-icon {
+  font-size: 16px;
+}
+
+.deep-dive-section .prose p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.deep-dive-source-link {
+  padding: 16px 22px;
+  background: rgba(15, 52, 96, 0.08);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+}
+
+.source-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: var(--highlight);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.source-link-btn:hover {
+  background: #c73851;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .story-card-header {
+    padding: 16px;
+  }
+  .story-headline {
+    font-size: 16px;
+  }
+  .deep-dive-section {
+    padding: 16px;
+  }
+}
